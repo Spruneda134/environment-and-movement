@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 831541049}
   - component: {fileID: 831541048}
   - component: {fileID: 831541047}
+  - component: {fileID: 831541051}
+  - component: {fileID: 831541052}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -220,12 +222,51 @@ Transform:
   m_GameObject: {fileID: 831541046}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 445.71002, y: 22.971811, z: 670.662}
+  m_LocalPosition: {x: 445.71002, y: 31.97181, z: 670.662}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &831541051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831541046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f04c6d9b11611f34e97d916164a06567, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!54 &831541052
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831541046}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 12
+  m_CollisionDetection: 0
 --- !u!1 &1594461460
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,7 +353,7 @@ Transform:
   m_GameObject: {fileID: 1594461460}
   serializedVersion: 2
   m_LocalRotation: {x: 0.16351849, y: -0, z: -0, w: 0.9865403}
-  m_LocalPosition: {x: 0.54, y: 0.82, z: -4.39}
+  m_LocalPosition: {x: 0, y: 2, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -425,9 +466,10 @@ GameObject:
   - component: {fileID: 1849020189}
   - component: {fileID: 1849020193}
   - component: {fileID: 1849020194}
+  - component: {fileID: 1849020195}
   m_Layer: 0
   m_Name: Capsule
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -516,7 +558,7 @@ Transform:
   m_GameObject: {fileID: 1849020188}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 445.3, y: 21.151, z: 669.79}
+  m_LocalPosition: {x: 445.3, y: 31.151, z: 667.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -548,7 +590,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &1849020194
 MonoBehaviour:
@@ -562,6 +604,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bee2ff40afbd38145be156851c224f78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!143 &1849020195
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849020188}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2146381226
 GameObject:
   m_ObjectHideFlags: 0

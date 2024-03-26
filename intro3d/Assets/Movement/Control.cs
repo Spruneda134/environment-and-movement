@@ -4,41 +4,88 @@ using UnityEngine;
 
 public class Control : MonoBehaviour
 {
-    Rigidbody m_rb;
     CharacterController m_cc;
+    Camera mainCamera;
 
-    Vector3 m_vel = Vector3.zero;
-    // float m_rot
+    private float SPEED = 20.0f;
+    private float VERTICAL_SPEED = 15.0f;
 
-    private float SPEED = 7.0f;
-    private float GRAVITY = 20.0f;
-    private float JUMP_SPEED = 20.0f;
+    private float sensitivity = 10.0f; // Mouse sensitivity 
+
+    private float lastWPressTime; //Double Tap
+    private bool speeding = false;
 
     void Start()
     {
-        m_rb = GetComponent<Rigidbody>();
         m_cc = GetComponent<CharacterController>();
-
+        mainCamera = Camera.main;
     }
 
     void Update()
     {
-        if(m_cc.isGrounded){
+        // Camera rotation based on mouse input
+        float mouseX = Input.GetAxis("Mouse X") * sensitivity;
+        transform.Rotate(Vector3.up * mouseX);
 
-            Vector3 vel = transform.forward * Input.GetAxis("Vertical") + 
-            transform.right * Input.GetAxis("Horizontal") * 
-            SPEED;
+        // Movement based on input
+        Vector3 horizontalMovement = new Vector3(Input.GetAxis("Horizontal"), 0.0f, Input.GetAxis("Vertical")) * SPEED;
+        horizontalMovement = transform.TransformDirection(horizontalMovement);
 
-            if(Input.GetAxis("Jump") > 0) {
-                m_vel += Vector3.up * JUMP_SPEED;
+        //holding down shift
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if(!speeding){
+            SPEED = 25.0f;
+            VERTICAL_SPEED = 15.0f;
             }
-       }else{
-            m_vel += Vector3.down * GRAVITY * Time.deltaTime;
-       }
-            m_cc.Move(m_vel * Time.deltaTime);
 
+            // double speed
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                if (Time.time - lastWPressTime < 0.5f)  // Check if time between key presses is less than 0.5 seconds
+                {
+                    // Debug.Log("Double tap W");
+                    speeding = true;
 
-            // m_rot += Input.GetAxis("Mouse X");
-            // transform.Rotate(new UnityEngine.Vector3(0.0f, m_rot, 0.0f));
+                }
+                lastWPressTime = Time.time;  // Update the last W key press time
+            }
+            else if(Input.GetKeyUp(KeyCode.LeftShift)){
+                speeding = false;
+                Debug.Log("should slow");
+            }
+
+            if(speeding){
+                    SPEED = 100.0f;
+                    VERTICAL_SPEED = 80.0f;
+            }
+
+        }
+        else if (!(Input.GetKey(KeyCode.LeftShift)))
+        {
+            SPEED = 5.0f;
+            VERTICAL_SPEED = 1.0f;
+            speeding = false;
+        }
+
+        // Vertical movement
+        Vector3 verticalMovement = Vector3.zero;
+
+        if (Input.GetKey(KeyCode.Space))
+        {
+            verticalMovement = Vector3.up * VERTICAL_SPEED;
+        }
+        else if (Input.GetKey(KeyCode.LeftControl))
+        {
+            verticalMovement = Vector3.down * VERTICAL_SPEED;
+        }
+
+        // movement
+        Vector3 Movement = horizontalMovement + verticalMovement;
+
+        // Apply movement to the character controller
+        m_cc.Move(Movement * Time.deltaTime);
+
+        // Debug.Log("SPEED: " + SPEED);
     }
 }
